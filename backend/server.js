@@ -23,12 +23,11 @@ const supplierRoutes = require('./suppliers');
 const procurementRoutes = require('./procurements');
 const knowledgeRoutes = require('./knowledge');
 
-// 3. Connect to MongoDB
-const dbURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/srm_database';
+const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/srm_database';
 
 mongoose.connect(dbURI)
-  .then(() => console.log('✅ MongoDB Connected Successfully'))
-  .catch(err => console.log('❌ MongoDB Connection Error:', err));
+  .then(() => console.log('✅ MongoDB Connected'))
+  .catch(err => console.log('❌ MongoDB Error:', err));
 
 // Use routes
 app.use('/api/auth', authRoutes);
